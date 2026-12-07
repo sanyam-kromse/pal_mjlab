@@ -36,7 +36,9 @@ conflicts = [
 ]
 # moviepy 2.x caps pillow at <12 while mjviser (via mjlab) needs >=12.2.
 # The cap is precautionary; moviepy works with pillow 12, so lift it.
-override-dependencies = ["pillow>=12.2.0"]
+# cryptography is only pulled in transitively (paramiko); force a release that
+# includes the fixes for CVE-2026-34073/39892/69247/69248/69249.
+override-dependencies = ["pillow>=12.2.0", "cryptography>=50.0.0"]
 
 [tool.ruff]
 indent-width = 2
